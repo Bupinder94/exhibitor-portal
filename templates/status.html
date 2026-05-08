@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Upload Status</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>Your Uploaded Files</h2>
+
+    {% for f in files %}
+        <p>{{ f['filename'] }}</p>
+    {% endfor %}
+
+    <div class="nav-links">
+        <a href="/user_dashboard">Back to Dashboard</a>
+    </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create User Login</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f4f4f8; margin:0; }
+        .container {
+            max-width:600px; margin:60px auto; background:white;
+            padding:30px; border-radius:8px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 { color:#1f4f7b; }
+        label { font-weight:bold; }
+        input {
+            width:100%; padding:10px; margin-top:5px; margin-bottom:15px;
+            border:1px solid #ccc; border-radius:4px;
+        }
+        button {
+            padding:10px 16px; background:#1f4f7b; color:white;
+            border:none; border-radius:4px; cursor:pointer;
+        }
+        a { color:#1f4f7b; text-decoration:none; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Create User Login</h2>
+
+    <form method="POST">
+        <label>Username</label>
+        <input type="text" name="username" required>
+
+        <label>Email</label>
+        <input type="email" name="email" required>
+
+        <label>Password</label>
+        <input type="text" name="password" required>
+
+        <button type="submit">Create User</button>
+    </form>
+
+    <br>
+    <a href="/admin">← Back to Admin Dashboard</a>
+</div>
+
+</body>
+</html>

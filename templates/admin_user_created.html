@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>User Created</title>
+    <style>
+        body { font-family: Arial, sans-serif; background:#f4f4f8; margin:0; }
+        .container {
+            max-width:600px; margin:60px auto; background:white;
+            padding:30px; border-radius:8px;
+            box-shadow:0 2px 8px rgba(0,0,0,0.1);
+        }
+        h2 { color:#1f4f7b; }
+        .info-box {
+            background:#eef5ff; padding:15px; border-radius:6px;
+            margin-top:15px; border-left:4px solid #1f4f7b;
+        }
+        .label { font-weight:bold; }
+        a.button {
+            display:inline-block; margin-top:20px; padding:10px 16px;
+            background:#1f4f7b; color:white; text-decoration:none;
+            border-radius:4px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>User Created Successfully</h2>
+
+    <p>The login details below have been generated.  
+       Copy and send them manually to the user.</p>
+
+    <div class="info-box">
+        <p><span class="label">Email:</span> {{ email }}</p>
+        <p><span class="label">Username:</span> {{ username }}</p>
+        <p><span class="label">Password:</span> {{ password }}</p>
+    </div>
+
+    <a class="button" href="/admin_create_user">Create Another User</a>
+    <a class="button" href="/admin" style="background:#444;">Back to Admin Dashboard</a>
+</div>
+
+</body>
+</html>

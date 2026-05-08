@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exhibitor Portal Dashboard</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background: #f4f4f8;
+        }
+
+        /* Tabs Bar */
+        .tabs {
+            display: flex;
+            background: #1f4f7b;
+            padding: 10px;
+        }
+
+        .tab {
+            color: white;
+            padding: 12px 20px;
+            cursor: pointer;
+            margin-right: 5px;
+            border-radius: 4px;
+            font-size: 15px;
+        }
+
+        .tab:hover {
+            background: #163a5c;
+        }
+
+        .active {
+            background: white;
+            color: #1f4f7b;
+            font-weight: bold;
+        }
+
+        /* Content Area */
+        .content {
+            padding: 20px;
+            background: white;
+            margin: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        button {
+            padding: 8px 14px;
+            background: #1f4f7b;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #163a5c;
+        }
+
+        input, select {
+            padding: 8px;
+            width: 250px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #1f4f7b;
+        }
+    </style>
+
+    <script>
+        function showTab(tabName) {
+            document.querySelectorAll(".content").forEach(c => c.classList.add("hidden"));
+            document.getElementById(tabName).classList.remove("hidden");
+
+            document.querySelectorAll(".tab").forEach(t => t.classList.remove("active"));
+            document.getElementById("tab-" + tabName).classList.add("active");
+        }
+    </script>
+</head>
+
+<body>
+
+<!-- TABS -->
+<div class="tabs">
+    <div class="tab active" id="tab-dashboard" onclick="showTab('dashboard')">Dashboard</div>
+    <div class="tab" id="tab-checklist" onclick="showTab('checklist')">Checklist</div>
+    <div class="tab" id="tab-uploads" onclick="showTab('uploads')">Uploads</div>
+    <div class="tab" id="tab-profile" onclick="showTab('profile')">Profile</div>
+
+    {% if role == 'admin' %}
+        <div class="tab" id="tab-users" onclick="showTab('users')">Users</div>
+        <div class="tab" id="tab-create" onclick="showTab('create')">Create User</div>
+    {% endif %}
+
+    <div class="tab" onclick="window.location='/logout'">Logout</div>
+</div>
+
+
+<!-- DASHBOARD -->
+<div class="content" id="dashboard">
+    <h2>Welcome, {{ user['name'] }}</h2>
+    <p>This is your main dashboard.</p>
+
+    <h3>Your Quick Summary</h3>
+    <p><b>Total Checklist Items:</b> {{ checklist|length }}</p>
+    <p><b>Total Uploaded Files:</b> {{ files|length }}</p>
+
+    {% if role == 'admin' %}
+        <p><b>Total Users:</b> {{ all_users|length }}</p>
+    {% endif %}
+</div>
+
+
+<!-- CHECKLIST -->
+<div class="content hidden" id="checklist">
+    <h2>Your Checklist</h2>
+
+    {% for c in checklist %}
+        <p>
+            <b>{{ c['item'] }}</b> —
+            {% if c['status'] == "Done" %}
+                <span style="color:green;">✔ Done</span>
+            {% else %}
+                <span style="color:red;">❌ Not Done</span>
+            {% endif %}
+
+            <a href="/update_checklist/{{ c['id'] }}/Done"><button>Mark Done</button></a>
+            <a href="/update_checklist/{{ c['id'] }}/Not Done"><button>Mark Not Done</button></a>
+        </p>
+    {% endfor %}
+</div>
+
+
+<!-- UPLOADS -->
+<div class="content hidden" id="uploads">
+    <h2>Upload Documents</h2>
+
+    <form method="POST" action="/upload_file" enctype="multipart/form-data">
+        <input type="file" name="file" required>
+        <br>
+        <button type="submit">Upload</button>
+    </form>
+
+    <h3>Your Uploaded Files</h3>
+    {% for f in files %}
+        <p>{{ f['filename'] }}</p>
+    {% endfor %}
+</div>
+
+
+<!-- PROFILE -->
+<div class="content hidden" id="profile">
+    <h2>My Profile</h2>
+
+    <p><b>Name:</b> {{ user['name'] }}</p>
+    <p><b>Email:</b> {{ user['email'] }}</p>
+    <p><b>Role:</b> {{ role }}</p>
+</div>
+
+
+<!-- USERS (ADMIN ONLY) -->
+{% if role == 'admin' %}
+<div class="content hidden" id="users">
+    <h2>All Users</h2>
+
+    {% for u in all_users %}
+        <p>{{ u['name'] }} — {{ u['email'] }} — ({{ u['role'] }})</p>
+    {% endfor %}
+</div>
+{% endif %}
+
+
+<!-- CREATE USER (ADMIN ONLY) -->
+{% if role == 'admin' %}
+<div class="content hidden" id="create">
+    <h2>Create New User</h2>
+
+    <form method="POST" action="/create_user">
+        <p>Username:<br><input type="text" name="username" required></p>
+        <p>Email:<br><input type="email" name="email" required></p>
+        <p>Password:<br><input type="text" name="password" required></p>
+
+        <button type="submit">Create User</button>
+    </form>
+</div>
+{% endif %}
+
+</body>
+</html>
+

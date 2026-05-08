@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Checklist</title>
+    <style>
+        body { font-family: Arial; padding: 20px; }
+        .item { padding: 10px; border-bottom: 1px solid #ccc; display: flex; justify-content: space-between; align-items: center; }
+        .done { color: green; font-weight: bold; }
+        .not-done { color: red; font-weight: bold; }
+        .btn { padding: 5px 10px; border: none; cursor: pointer; border-radius: 4px; }
+        .btn-done { background: green; color: white; }
+        .btn-not { background: red; color: white; }
+    </style>
+</head>
+<body>
+
+<h2>Your Checklist</h2>
+
+{% for c in checklist %}
+    <div class="item">
+        <div>
+            {{ c['item'] }} —
+            {% if c['status'] == "Done" %}
+                <span class="done">✔ Done</span>
+            {% else %}
+                <span class="not-done">❌ Not Done</span>
+            {% endif %}
+        </div>
+
+        <div>
+            <a href="/update_checklist/{{ c['id'] }}/Done">
+                <button class="btn btn-done">Mark Done</button>
+            </a>
+
+            <a href="/update_checklist/{{ c['id'] }}/Not Done">
+                <button class="btn btn-not">Mark Not Done</button>
+            </a>
+        </div>
+    </div>
+{% endfor %}
+
+<br>
+<a href="/login">Back to Dashboard</a>
+
+</body>
+</html>

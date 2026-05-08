@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Profile</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>My Profile</h2>
+
+    <p><strong>Name:</strong> {{ user['name'] }}</p>
+    <p><strong>Email:</strong> {{ user['email'] }}</p>
+
+    <div class="nav-links">
+        <a href="/user_dashboard">Back to Dashboard</a> |
+        <a href="/logout">Logout</a>
+    </div>
+</div>
+
+</body>
+</html>
